@@ -171,16 +171,16 @@ private noncomputable def Mizukai3271.presentation (K : Type u) [Field K] {extra
   product_eq := Mizukai3271.edgeBasis_mul K e he
   piece_eq := Mizukai3271.paperPiece_eq K e
 
-theorem wishpool_solution : wishpool_target_prop.{u} := by
-  let K : Type u := ULift.{u} ℚ
-  letI fieldK : Field K := inferInstanceAs (Field (ULift.{u} ℚ))
+theorem wishpool_solution : wishpool_target_prop := by
+  let K : Type _ := ULift ℚ
+  letI fieldK : Field K := inferInstanceAs (Field (ULift ℚ))
   have hg (i : Label) : (gLabels i).val = MizukaiNegami.edges (sym gExtra) i :=
     (show (gLabels i).val = sym (endpoints gExtra i) from rfl).trans (endpoints_eq gExtra i)
   have hh (i : Label) : (hLabels i).val = MizukaiNegami.edges (sym hExtra) i :=
     (show (hLabels i).val = sym (endpoints hExtra i) from rfl).trans (endpoints_eq hExtra i)
   let P := Mizukai3271.presentation K (extra := gExtra) gLabels hg
   let Q := Mizukai3271.presentation K (extra := hExtra) hLabels hh
-  obtain ⟨hpoly, hne⟩ := @MizukaiCompose.mizukai_open_comparison.{u} K fieldK
+  obtain ⟨hpoly, hne⟩ := @MizukaiCompose.mizukai_open_comparison K fieldK
   refine ⟨K, fieldK, _, _, P, Q, ?_, ?_⟩
   · rw [Mizukai3271.negami, Mizukai3271.negami]
     exact hpoly
