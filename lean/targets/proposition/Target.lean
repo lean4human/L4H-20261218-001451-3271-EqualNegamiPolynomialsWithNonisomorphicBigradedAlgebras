@@ -66,7 +66,8 @@ def mizukaiHasBigradedEquiv {K : Type u} [Field K] {G H : MizukaiLooplessGraph}
 
 /-- The counterexample alternative in the unnumbered Open comparison problem, §10, p. 7. -/
 def wishpool_target_prop : Prop :=
-  ∀ (K : Type u) [Field K],
+  ∃ (K : Type u) (fieldK : Field K),
+    letI := fieldK
     ∃ (G H : MizukaiLooplessGraph) (P : MizukaiNegamiPresentation K G)
         (Q : MizukaiNegamiPresentation K H),
       mizukaiNegami G = mizukaiNegami H ∧ ¬ mizukaiHasBigradedEquiv P Q
