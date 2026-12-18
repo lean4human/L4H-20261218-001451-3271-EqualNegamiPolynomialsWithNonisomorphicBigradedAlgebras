@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single characteristic suffices for a witness and the determination statement covers each characteristic. A field in which determination alone holds leaves the existence question across fields open.",
+      "clause": "field-and-alternatives",
+      "conclusion": "Proving the existential gives a counterexample. Proving its negation rules out nonisomorphism for an arbitrary field and equal-polynomial pair, so classical logic gives the determination theorem. The determination theorem conversely contradicts any witness.",
+      "definitions": "The witness predicate combines equality of the integer Negami polynomials with absence of an F-algebra equivalence preserving the rank and edge subspaces.",
+      "dependencies": "Section 9 supplies the field and algebra, and §10 supplies the two alternatives. Lemma 9.2 ensures that the presentation quantifiers describe the same algebra type. Classical double-negation elimination gives the universal implication.",
+      "hypotheses": "The graphs are finite and loopless in both languages. Both algebras use the chosen field and equality of polynomials supplies the premise of the complementary determination implication.",
+      "nonvacuity": "The rationals give an admissible coefficient field and two copies of an edgeless graph satisfy the equality premise. The pinned later claim provides actual counterexamples over the rationals and every other field.",
+      "quantifiers": "The target first chooses one Type u with a Field structure, then two graphs and their presentations over that same field. Classical negation quantifies universally over the field and both graphs.",
+      "scope_and_credit": "Mizukai's paper leaves the comparison open. The previous text demanded a witness for every field, whose negation classically asserts determination over at least one field. Trureturing's later fixed-pair theorem proves the stronger all-fields assertion and in particular implies the corrected target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin of the full vertex count retains isolated vertices and allows zero vertices. A graph can have no edges, and parallel edges collapse only in the connectivity relation.",
+      "clause": "loopless-graphs",
+      "conclusion": "The target covers the finite loopless graph class described in Sections 3 and 9 and used in the §10 question.",
+      "definitions": "A graph has a vertex type Fin of its vertex count, a finite edge-label type and unordered endpoint pairs. The loopless condition excludes diagonal endpoint pairs.",
+      "dependencies": "Section 3 sets finiteness and the parallel-edge convention. Section 9 excludes loops. The definition of the spanning state uses SimpleGraph.fromEdgeSet on the selected endpoint pairs.",
+      "hypotheses": "Each edge has two distinct endpoints. Distinct edge labels may have the same pair of endpoints, and the graph carries no connectedness restriction.",
+      "nonvacuity": "Take one vertex and no edges, or two vertices and two different edge labels both joining the two vertices. Both are allowed by the Lean graph structure.",
+      "quantifiers": "Both witness graphs range over all finite loopless graphs up to relabeling. The vertex number and edge type may vary independently for the two graphs.",
+      "scope_and_credit": "The graph domain follows Mizukai's paper. Trureturing's two simple graphs are admissible examples within that larger graph domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes t to the power of the vertex count times y to the power of the edge count. The full subset has omitted edge count zero. Parallel labels are separately counted.",
+      "clause": "negami-polynomial",
+      "conclusion": "The three exponents are the component count, selected edge count and omitted edge count. Equality in MvPolynomial (Fin 3) ℤ agrees with equality of Equation (1) and is independent of the coefficient field for the algebra.",
+      "definitions": "Component count uses the full vertex set with the chosen endpoints, rank is vertex count minus component count, and indices 0, 1 and 2 stand for t, x and y.",
+      "dependencies": "Equation (1) and Section 3 fix the normalization and component count. The equality of integer polynomials is the premise used in the §10 comparison.",
+      "hypotheses": "Each chosen set is a subset of the finite edge-label type. Components count isolated vertices, and subset cardinality is bounded by the total number of edge labels.",
+      "nonvacuity": "With a single edge on two vertices the polynomial is t squared times y plus t times x, from the empty and singleton subsets. For an edgeless graph on one vertex it is t.",
+      "quantifiers": "For each graph the sum ranges over every finite subset of its labeled edges, and each contribution is a monomial in three integer-coefficient indeterminates.",
+      "scope_and_credit": "Mizukai uses the spanning-subgraph normalization of Negami's polynomial. The later Trureturing statement also compares integer polynomials on the actual graph edge sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-subset basis vector has degree (0,0) and is the unit. Overlapping subsets or strict rank loss give zero. The zero step below rank zero contributes no additional basis vector.",
+      "clause": "rank-filtered-algebra",
+      "conclusion": "Mapping each target basis vector to its corresponding associated graded class yields a linear equivalence. The unit and multiplication equations extend by linearity to make this an algebra equivalence carrying each homogeneous subspace onto its counterpart.",
+      "definitions": "The source begins with a commutative square-zero-variable quotient over the field. Its rank filtration spans monomials of rank at most p. Lemma 9.2 identifies their associated graded classes with the target subset basis and specifies their exact bidegrees.",
+      "dependencies": "Definition 9.1 supplies existence, and Lemma 9.2 supplies the basis, the unit and Equation (2). Bilinearity ensures that these equations determine multiplication on the whole algebra.",
+      "hypotheses": "A product survives exactly for disjoint subsets whose union has additive rank. Each homogeneous piece is generated by the basis vectors of exactly its rank and edge count.",
+      "nonvacuity": "Definition 9.1 constructs a presentation for each admissible field and graph. In the edgeless case the empty subset is the only basis index, and the field itself supplies the carrier.",
+      "quantifiers": "The presentation supplies one basis vector per edge subset, one subspace per pair of natural degrees and a product equation for every pair of subsets.",
+      "scope_and_credit": "The algebra is Mizukai's rank-filtered construction as presented in §9. The subsequent Trureturing proof uses the corresponding rank subquotients to establish its obstruction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero homogeneous pieces must also match. No edge marking or vertex-degree subspace is part of the condition, as required by the unmarked comparison in §10.",
+      "clause": "bigraded-isomorphism",
+      "conclusion": "The negated existence excludes all rank and edge bigraded algebra equivalences, including equivalences that mix basis elements within the same degree.",
+      "definitions": "The map is the linear map underlying the algebra equivalence. Each pair of degrees records rank first and the number of edges second.",
+      "dependencies": "Proposition 10.1 and its discussion distinguish the unmarked comparison from marked-edge recovery and vertex grading. The target's subspace formula uses the two degrees specified in Lemma 9.2.",
+      "hypotheses": "The equivalence preserves the field action, unit and multiplication and maps the entire subspace of each bidegree onto its corresponding subspace.",
+      "nonvacuity": "The identity equivalence preserves every homogeneous piece of a presentation. The later fixed-pair theorem rules out every such equivalence for its two presentations.",
+      "quantifiers": "The target first ranges over all algebra equivalences over the same field, then requires the image equality of the homogeneous subspaces at every pair of degrees.",
+      "scope_and_credit": "Trureturing uses the span of kernels on degree (1,1) of multiplication by nonzero elements from degree (2,3). A bigraded algebra equivalence transports those kernels and their span. The recorded dimensions 11 and 12 give the obstruction required by Mizukai.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "975288a0e389233a8831aba701fde54b79553a7ec5864420d4e4bd603c51baa6",
+  "repository": "lean4human/L4H-20261218-001451-3271-EqualNegamiPolynomialsWithNonisomorphicBigradedAlgebras",
+  "reviewer_operation": "site-review-heNAjRGcmjHCxg8urhoLwRFaLNo9TFtLHWFfdCy1lMQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 10 asks for a counterexample to determination under rank and edge bigraded algebra isomorphism or a determination theorem. Section 9 allows any coefficient field, and the question gives no particular field or demand for a counterexample in every field. A counterexample over one field answers the first alternative. A classical proof of the negation, applied to an arbitrary field and polynomial-equal pair, eliminates the double negation of existence of a bigraded isomorphism and answers the second. A determination theorem also immediately rules out every existential witness. Both frozen language statements use these scopes. The clauses account for the graph class, integer polynomial, algebra and graded equivalence on which the alternatives depend. The presentation is equivalent to the associated graded algebra by the basis correspondence. Section 10 explicitly leaves both alternatives unresolved in version 2. The fixed Trureturing result later gives the same seven-vertex pair over every field and settles the witness alternative at the level of the cited declaration and its textual proof.",
+  "source_digest": "688c3e9cf73bde38b1023943513c25e9d70fb9f45767355463231cf0347133fa",
+  "target_id": "proposition"
+}
