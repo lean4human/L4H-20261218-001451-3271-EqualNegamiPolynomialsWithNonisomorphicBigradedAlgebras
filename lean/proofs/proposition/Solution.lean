@@ -26,11 +26,14 @@ private theorem Mizukai3271.negami (X : SimpleGraph Vertex) :
     mizukaiNegami (Mizukai3271.graph X) = MizukaiNegami.graphNegami X := by
   rfl
 
+private noncomputable def Mizukai3271.edgeRank {extra : Endpoints}
+    (S : Finset (Mizukai3271.fullGraph extra).edgeSet) : ℕ :=
+  mizukaiRank (Mizukai3271.graph (Mizukai3271.fullGraph extra)) S
+
 private theorem Mizukai3271.rank_map {extra : Endpoints}
     (e : Label ≃ (Mizukai3271.fullGraph extra).edgeSet)
     (he : ∀ i, (e i).val = MizukaiNegami.edges (sym extra) i) (S : Finset Label) :
-    mizukaiRank (Mizukai3271.graph (Mizukai3271.fullGraph extra)) (e.finsetCongr S) =
-      graphRank extra S := by
+    Mizukai3271.edgeRank (extra := extra) (e.finsetCongr S) = graphRank extra S := by
   have hstate :
       Subtype.val '' (↑(e.finsetCongr S) : Set (Mizukai3271.fullGraph extra).edgeSet) =
         MizukaiNegami.edges (sym extra) '' (↑S : Set Label) := by
@@ -91,41 +94,43 @@ private theorem Mizukai3271.edgeBasis_mul (K : Type u) [Field K] {extra : Endpoi
     (he : ∀ i, (e i).val = MizukaiNegami.edges (sym extra) i)
     (S T : Finset (Mizukai3271.fullGraph extra).edgeSet) :
     Mizukai3271.edgeBasis K e S * Mizukai3271.edgeBasis K e T =
-      Mizukai3271.subsetProduct (mizukaiRank (Mizukai3271.graph (Mizukai3271.fullGraph extra)))
+      Mizukai3271.subsetProduct (Mizukai3271.edgeRank (extra := extra))
         (Mizukai3271.edgeBasis K e) S T := by
   classical
   letI : DecidableEq (Mizukai3271.fullGraph extra).edgeSet := fun a b =>
     Classical.propDecidable (a = b)
   obtain ⟨S, rfl⟩ := e.finsetCongr.surjective S
   obtain ⟨T, rfl⟩ := e.finsetCongr.surjective T
-  let rank := mizukaiRank (Mizukai3271.graph (Mizukai3271.fullGraph extra))
+  let rank := Mizukai3271.edgeRank (extra := extra)
   have hu : e.finsetCongr (S ∪ T) = e.finsetCongr S ∪ e.finsetCongr T := Finset.map_union S T
   have hd : Disjoint (e.finsetCongr S) (e.finsetCongr T) ↔ Disjoint S T :=
     Finset.disjoint_map e.toEmbedding
   have htest : (Disjoint (e.finsetCongr S) (e.finsetCongr T) ∧
       rank (e.finsetCongr S ∪ e.finsetCongr T) = rank (e.finsetCongr S) + rank (e.finsetCongr T)) ↔
       (Disjoint S T ∧ graphRank extra (S ∪ T) = graphRank extra S + graphRank extra T) := by
-    simp only [rank, ← hu, Mizukai3271.rank_map e he, hd]
+    dsimp only [rank]
+    rw [hd, ← hu, Mizukai3271.rank_map e he (S ∪ T), Mizukai3271.rank_map e he S,
+      Mizukai3271.rank_map e he T]
   unfold Mizukai3271.subsetProduct
   by_cases h : Disjoint S T ∧ graphRank extra (S ∪ T) = graphRank extra S + graphRank extra T
-  · rw [if_pos (htest.mpr h)]
+  · rw [ite_eq_left (htest.mpr h)]
     simpa only [← hu, Mizukai3271.edgeBasis, Module.Basis.reindex_apply,
-      Equiv.symm_apply_apply, if_pos h] using Mizukai3271.labelBasis_mul K extra S T
-  · rw [if_neg (fun ht => h (htest.mp ht))]
+      Equiv.symm_apply_apply, ite_eq_left h] using Mizukai3271.labelBasis_mul K extra S T
+  · rw [ite_eq_right (fun ht => h (htest.mp ht))]
     simpa only [Mizukai3271.edgeBasis, Module.Basis.reindex_apply, Equiv.symm_apply_apply,
-      if_neg h] using Mizukai3271.labelBasis_mul K extra S T
+      ite_eq_right h] using Mizukai3271.labelBasis_mul K extra S T
 
 private theorem Mizukai3271.monomial_coordinates (K : Type u) [Field K] {extra : Endpoints}
     (e : Label ≃ (Mizukai3271.fullGraph extra).edgeSet)
-    (S : Finset (Mizukai3271.fullGraph extra).edgeSet) :
-    (Mizukai3271.edgeBasis K e).equivFun.symm (squareZeroCoordinates K (quotientMonomial K S)) =
-      Mizukai3271.edgeBasis K e S := by
+    (S : Finset (Mizukai3271.fullGraph extra).edgeSet) : (by
+      classical
+      exact (Mizukai3271.edgeBasis K e).equivFun.symm
+        (squareZeroCoordinates K (quotientMonomial K S)) = Mizukai3271.edgeBasis K e S) := by
   classical
   apply (Mizukai3271.edgeBasis K e).equivFun.injective
   rw [LinearEquiv.apply_symm_apply]
   funext T
-  by_cases h : S = T <;>
-    simp only [squareZeroCoordinates_monomial, Module.Basis.equivFun_self, h, if_pos, if_neg]
+  rw [squareZeroCoordinates_monomial, Module.Basis.equivFun_apply, Module.Basis.repr_self_apply]
 
 private theorem Mizukai3271.paperPiece_eq (K : Type u) [Field K] {extra : Endpoints}
     (e : Label ≃ (Mizukai3271.fullGraph extra).edgeSet) (d : ℕ × ℕ) :
@@ -133,6 +138,7 @@ private theorem Mizukai3271.paperPiece_eq (K : Type u) [Field K] {extra : Endpoi
       fun S : {S : Finset (Mizukai3271.fullGraph extra).edgeSet //
           mizukaiRank (Mizukai3271.graph (Mizukai3271.fullGraph extra)) S = d.1 ∧
             S.card = d.2} => Mizukai3271.edgeBasis K e S.val) := by
+  classical
   let X := Mizukai3271.graph (Mizukai3271.fullGraph extra)
   change Submodule.span K (Set.range
     fun S : {S : Finset (Mizukai3271.fullGraph extra).edgeSet //
