@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-001451-3271-EqualNegamiPolynomialsWithNonisomorphicBigradedAlgebras",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cb3b293d4aee64a291897a0eccc1eacb13792459a466557badc17fe51cbe827e",
+      "source": {
+        "revision": "d3cdebf4789f8fde2caea0f9c93edad96031268b",
+        "path": "README.md",
+        "sha256": "f36e8cbcc9d4cd4e2bde630aea43140a7a3a72c52f547f0ff3829920fe6cecff",
+        "authors": [
+          "Iwao Mizukai"
+        ],
+        "locator": "arXiv:2609.05936v2, §10, printed p. 7, the unnumbered Open comparison problem after Proposition 10.1. Equation (1), Definition 9.1 and Lemma 9.2 specify its objects.",
+        "prior_credit": "Iwao Mizukai posed the question. Trureturing’s pinned formalization gives a fixed pair of seven-vertex simple graphs over every field. It distinguishes the algebras by the dimension of the span of kernels of multiplication by nonzero elements of rank two and edge degree three, restricted to rank one and edge degree one. The dimensions are eleven and twelve.\n原题由 Iwao Mizukai 提出。Trureturing 的固定版本形式化用同一对七顶点简单图对任意域给出反例。在秩一、边数一次的分量上，取各个秩二、边数三次非零元素所诱导的乘法映射的核，再比较这些核所张成空间的维数。两图给出的维数分别为十一和十二。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Mizukai poses the unnumbered Open comparison problem in §10, p. 7.\n\n> Find two loopless graphs with equal Negami polynomials whose algebras $N(G)$ are nonisomorphic as rank/edge-bigraded algebras, or prove an appropriate determination theorem.\n\nFor an arbitrary field $F$, do there exist finite loopless graphs $G$ and $H$ such that $f(G;t,x,y)=f(H;t,x,y)$ and $N_F(G)$ and $N_F(H)$ are nonisomorphic as $F$-algebras preserving both rank degree and edge degree? For a fixed $F$, the other alternative is that equality of Negami polynomials always forces such an isomorphism. The paper asks for an isomorphism invariant beyond the bigraded Hilbert polynomial and socle dimensions, which the Negami polynomial already determines.",
+          "title": "Equal Negami polynomials and nonisomorphic rank and edge bigraded algebras",
+          "value": "The question tests whether multiplication contains information beyond Negami’s spanning-subgraph counts. The target ranges over all algebra isomorphisms preserving both gradings, including changes of basis within a degree."
+        },
+        "zh": {
+          "statement": "Iwao Mizukai 在第 10 节第 7 页提出了这道未编号的比较问题。\n\n> 找出两个无自环图，它们的 Negami 多项式相同，但其代数 $N(G)$ 作为秩与边数双分次代数不同构，或者证明适当的判定定理。\n\n给定任意域 $F$，是否存在两个有限无自环图 $G$ 和 $H$，使得 $f(G;t,x,y)=f(H;t,x,y)$，而 $N_F(G)$ 与 $N_F(H)$ 作为保持秩分次和边数分次的 $F$-代数不同构？对给定的 $F$，另一种可能是 Negami 多项式相等总能推出这样的同构。原文要求用双分次 Hilbert 多项式和基座（socle）的双分次维数以外的同构不变量区分这两个代数，因为这两项数据已由 Negami 多项式确定。",
+          "title": "Negami 多项式相同而秩与边数双分次代数不同构",
+          "value": "这道题检验代数乘法是否包含超出 Negami 多项式中生成子图计数的信息。形式化目标涵盖所有保持两种分次的代数同构，包括同一双次数内的换基。"
+        }
+      }
+    }
+  }
 }
