@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2b886dc0f1f41eecefdb8da5a84669905a5c9a2d9d93e2328b9a383db970a443",
-      "source": {
-        "revision": "32d3a246110d972525e910417ac63e62be5afaa8",
-        "path": "README.md",
-        "sha256": "688c3e9cf73bde38b1023943513c25e9d70fb9f45767355463231cf0347133fa",
-        "authors": [
-          "Iwao Mizukai"
-        ],
-        "locator": "arXiv:2609.05936v2, §10, printed p. 7, the unnumbered Open comparison problem after Proposition 10.1. Equation (1), Definition 9.1 and Lemma 9.2 specify its objects.",
-        "prior_credit": "Iwao Mizukai posed the question. Trureturing’s pinned formalization gives a fixed pair of seven-vertex simple graphs over every field. It distinguishes the algebras by the dimension of the span of kernels of multiplication by nonzero elements of rank two and edge degree three, restricted to rank one and edge degree one. The dimensions are eleven and twelve.\n原题由 Iwao Mizukai 提出。Trureturing 的固定版本形式化用同一对七顶点简单图对任意域给出反例。在秩一、边数一次的分量上，取各个秩二、边数三次非零元素所诱导的乘法映射的核，再比较这些核所张成空间的维数。两图给出的维数分别为十一和十二。"
-      },
       "reading": {
         "en": {
           "statement": "Mizukai poses the unnumbered Open comparison problem in §10, p. 7.\n\n> Find two loopless graphs with equal Negami polynomials whose algebras $N(G)$ are nonisomorphic as rank/edge-bigraded algebras, or prove an appropriate determination theorem.\n\nDo there exist a coefficient field $F$ and two finite loopless graphs $G$ and $H$ such that $f(G;t,x,y)=f(H;t,x,y)$ and $N_F(G)$ and $N_F(H)$ are nonisomorphic as $F$-algebras preserving both rank degree and edge degree? The complementary determination statement says that, over every field $F$, equality of Negami polynomials forces such an isomorphism for every pair of finite loopless graphs. The paper asks for an isomorphism invariant beyond the bigraded Hilbert polynomial and socle dimensions, which the Negami polynomial already determines.",
@@ -35,7 +23,43 @@
           "title": "Negami 多项式相同而秩与边数双分次代数不同构",
           "value": "这道题检验代数乘法是否包含超出 Negami 多项式中生成子图计数的信息。形式化目标涵盖所有保持两种分次的代数同构，包括同一双次数内的换基。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The graph type allows isolated vertices, edgeless graphs, disconnected graphs and parallel edges. Repeated endpoints affect connectivity once per pair and still give separate edge labels in the subset sum and algebra. A missing bidegree corresponds to the zero subspace.",
+        "correspondence": {
+          "conclusion": "A witness has no algebra isomorphism over the common field taking each rank and edge homogeneous subspace onto its counterpart. Classically the negation makes equality imply existence of such an isomorphism for every graph pair over every field.",
+          "correspondence": "Relabel the vertices by a finite initial segment and give each edge its own label. The linear equivalence matching subset bases respects the unit, products and homogeneous subspaces by Lemma 9.2, so the target's presentations carry exactly the isomorphism question for the paper's algebra.",
+          "definitions": "Equation (1) counts all spanning edge subsets. Definition 9.1 and Lemma 9.2 give the associated graded algebra, its unit, its subset-basis multiplication and its homogeneous subspaces.",
+          "hypotheses": "Both graphs are finite and loopless and use a common coefficient field. Their Negami polynomials are equal as polynomials with integer coefficients.",
+          "reviewer": "site-review-heNAjRGcmjHCxg8urhoLwRFaLNo9TFtLHWFfdCy1lMQ",
+          "scope": "The target addresses the full comparison in §10 in the rank and edge bigrading. The paper leaves it open as of version 2. The pinned Trureturing theorem subsequently supplies a fixed pair that works over every field, which gives an existential witness.",
+          "source_statement": "The unnumbered Open comparison problem in §10, printed p. 7, asks for a counterexample to determination by the Negami polynomial or an appropriate determination theorem. Section 9 sets the coefficient domain to any field."
+        },
+        "dependencies": "Equation (1), Definition 9.1 and Lemma 9.2 justify the definitions. Proposition 9.3 and Corollary 9.5 explain the limits of Hilbert and socle data. The classical identification of the negation uses double-negation elimination. Trureturing is cited for the later affirmative answer.",
+        "domains": "The field is a Lean Type u with a Field instance. Vertices are Fin of a natural number and edges have a finite type with unordered endpoint pairs, covering finite loopless multigraphs. The polynomial is in three indeterminates over the integers.",
+        "evidence": {
+          "audit_sha256": "16b7655481b20eb39b2354ed9b0893ef3710770d3f9dfcf0318e9cb5b3bac185",
+          "owner_pull_request": 1,
+          "proposal_sha256": "975288a0e389233a8831aba701fde54b79553a7ec5864420d4e4bd603c51baa6"
+        },
+        "nonvacuity": "For example, the rational field and two copies of the same edgeless graph give a field and graph pair satisfying polynomial equality, and their algebras are the coefficient field in degree (0,0). The later pinned theorem supplies a pair satisfying the full witness predicate.",
+        "preparer": "site-publication-32d3a246110d972525e910417ac63e62be5afaa8",
+        "reviewer": "site-review-heNAjRGcmjHCxg8urhoLwRFaLNo9TFtLHWFfdCy1lMQ",
+        "source_sha256": "688c3e9cf73bde38b1023943513c25e9d70fb9f45767355463231cf0347133fa",
+        "target_digest": "2b886dc0f1f41eecefdb8da5a84669905a5c9a2d9d93e2328b9a383db970a443"
+      },
+      "source": {
+        "authors": [
+          "Iwao Mizukai"
+        ],
+        "locator": "arXiv:2609.05936v2, §10, printed p. 7, the unnumbered Open comparison problem after Proposition 10.1. Equation (1), Definition 9.1 and Lemma 9.2 specify its objects.",
+        "path": "README.md",
+        "prior_credit": "Iwao Mizukai posed the question. Trureturing’s pinned formalization gives a fixed pair of seven-vertex simple graphs over every field. It distinguishes the algebras by the dimension of the span of kernels of multiplication by nonzero elements of rank two and edge degree three, restricted to rank one and edge degree one. The dimensions are eleven and twelve.\n原题由 Iwao Mizukai 提出。Trureturing 的固定版本形式化用同一对七顶点简单图对任意域给出反例。在秩一、边数一次的分量上，取各个秩二、边数三次非零元素所诱导的乘法映射的核，再比较这些核所张成空间的维数。两图给出的维数分别为十一和十二。",
+        "revision": "32d3a246110d972525e910417ac63e62be5afaa8",
+        "sha256": "688c3e9cf73bde38b1023943513c25e9d70fb9f45767355463231cf0347133fa"
+      },
+      "state": "ready",
+      "target_digest": "2b886dc0f1f41eecefdb8da5a84669905a5c9a2d9d93e2328b9a383db970a443"
     }
   }
 }
