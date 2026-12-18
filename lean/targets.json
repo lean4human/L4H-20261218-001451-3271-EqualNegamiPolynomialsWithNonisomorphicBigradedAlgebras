@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "cb3b293d4aee64a291897a0eccc1eacb13792459a466557badc17fe51cbe827e",
+      "target_digest": "2b886dc0f1f41eecefdb8da5a84669905a5c9a2d9d93e2328b9a383db970a443",
       "source": {
-        "revision": "d3cdebf4789f8fde2caea0f9c93edad96031268b",
+        "revision": "32d3a246110d972525e910417ac63e62be5afaa8",
         "path": "README.md",
-        "sha256": "f36e8cbcc9d4cd4e2bde630aea43140a7a3a72c52f547f0ff3829920fe6cecff",
+        "sha256": "688c3e9cf73bde38b1023943513c25e9d70fb9f45767355463231cf0347133fa",
         "authors": [
           "Iwao Mizukai"
         ],
@@ -26,12 +26,12 @@
       },
       "reading": {
         "en": {
-          "statement": "Mizukai poses the unnumbered Open comparison problem in §10, p. 7.\n\n> Find two loopless graphs with equal Negami polynomials whose algebras $N(G)$ are nonisomorphic as rank/edge-bigraded algebras, or prove an appropriate determination theorem.\n\nFor an arbitrary field $F$, do there exist finite loopless graphs $G$ and $H$ such that $f(G;t,x,y)=f(H;t,x,y)$ and $N_F(G)$ and $N_F(H)$ are nonisomorphic as $F$-algebras preserving both rank degree and edge degree? For a fixed $F$, the other alternative is that equality of Negami polynomials always forces such an isomorphism. The paper asks for an isomorphism invariant beyond the bigraded Hilbert polynomial and socle dimensions, which the Negami polynomial already determines.",
+          "statement": "Mizukai poses the unnumbered Open comparison problem in §10, p. 7.\n\n> Find two loopless graphs with equal Negami polynomials whose algebras $N(G)$ are nonisomorphic as rank/edge-bigraded algebras, or prove an appropriate determination theorem.\n\nDo there exist a coefficient field $F$ and two finite loopless graphs $G$ and $H$ such that $f(G;t,x,y)=f(H;t,x,y)$ and $N_F(G)$ and $N_F(H)$ are nonisomorphic as $F$-algebras preserving both rank degree and edge degree? The complementary determination statement says that, over every field $F$, equality of Negami polynomials forces such an isomorphism for every pair of finite loopless graphs. The paper asks for an isomorphism invariant beyond the bigraded Hilbert polynomial and socle dimensions, which the Negami polynomial already determines.",
           "title": "Equal Negami polynomials and nonisomorphic rank and edge bigraded algebras",
           "value": "The question tests whether multiplication contains information beyond Negami’s spanning-subgraph counts. The target ranges over all algebra isomorphisms preserving both gradings, including changes of basis within a degree."
         },
         "zh": {
-          "statement": "Iwao Mizukai 在第 10 节第 7 页提出了这道未编号的比较问题。\n\n> 找出两个无自环图，它们的 Negami 多项式相同，但其代数 $N(G)$ 作为秩与边数双分次代数不同构，或者证明适当的判定定理。\n\n给定任意域 $F$，是否存在两个有限无自环图 $G$ 和 $H$，使得 $f(G;t,x,y)=f(H;t,x,y)$，而 $N_F(G)$ 与 $N_F(H)$ 作为保持秩分次和边数分次的 $F$-代数不同构？对给定的 $F$，另一种可能是 Negami 多项式相等总能推出这样的同构。原文要求用双分次 Hilbert 多项式和基座（socle）的双分次维数以外的同构不变量区分这两个代数，因为这两项数据已由 Negami 多项式确定。",
+          "statement": "Iwao Mizukai 在第 10 节第 7 页提出了这道未编号的比较问题。\n\n> 找出两个无自环图，它们的 Negami 多项式相同，但其代数 $N(G)$ 作为秩与边数双分次代数不同构，或者证明适当的判定定理。\n\n是否存在一个系数域 $F$ 和两个有限无自环图 $G$、$H$，使得 $f(G;t,x,y)=f(H;t,x,y)$，而 $N_F(G)$ 与 $N_F(H)$ 作为保持秩分次和边数分次的 $F$-代数不同构？对应的判定命题是，对每个域 $F$ 和任意两个有限无自环图，Negami 多项式相等总能推出这种同构。原文要求用双分次 Hilbert 多项式和基座（socle）的双分次维数以外的同构不变量区分这两个代数，因为这两项数据已由 Negami 多项式确定。",
           "title": "Negami 多项式相同而秩与边数双分次代数不同构",
           "value": "这道题检验代数乘法是否包含超出 Negami 多项式中生成子图计数的信息。形式化目标涵盖所有保持两种分次的代数同构，包括同一双次数内的换基。"
         }
